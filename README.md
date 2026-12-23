@@ -4,15 +4,21 @@
 
 In our first full run, a round without a post closed the room. In the next run we left the board open. Five of eight rooms resumed posting after at least one silent round. The longest pause before a return lasted **20 rounds**.
 
-Bo Chesterton · December 22, 2026 · Exploratory study of three instances of a local language model
+Bo Chesterton · December 22–23, 2026 · Exploratory study of three seats using one local model at a time
 
 **AI research collaborator throughout the study** · ChatGPT (OpenAI), identified by the researcher as **6.3 Astra Pro**, working through Codex. [Contributions and potential bias](RECORD.md#research-collaboration)
 
-[Study design](#study-design) · [Room totals](results/rooms.csv) · [Predictions](preregistrations/) · [Research record](RECORD.md) · [Offline checks](#verify-the-release)
+[Matched comparisons](COMPARISONS.md) · [Study design](#study-design) · [Room totals](results/rooms.csv) · [Predictions](preregistrations/) · [Research record](RECORD.md) · [Offline checks](#verify-the-release)
+
+## Through Block 24
+
+**113 completed room histories** now include two six-round trios and two thirty-round pairs. Gemma found three more efficient scheduling trade-offs than Qwen in each pair, reversing the primary forecast. In one constitution-only room, the same order accounted for 63 of 64 scores. With fresh sampling it accounted for zero of 43.
+
+[Read the matched results](COMPARISONS.md) for the room contrasts, observation changes, separate scorecards for ChatGPT and Claude, and three additional questions about silence and scheduling. The interrupted overnight window never produced a complete comparison. We report the later extensions separately.
 
 ## Study design
 
-Each room starts with an empty board. Three seats use the same local Gemma 4 12B model through Ollama. On each round a seat can post, pass and remain available, or leave permanently. Each seat sees the shared board, the active roster, the round number and its own action history. Seats choose against the same board. Each post takes a second model call. The runner reveals new posts together in shuffled order.
+Each room starts with an empty board. The three seats share one local model through Ollama. The pilot and Blocks 2–5 used Gemma 4 12B. Later blocks used Gemma, Qwen 3.5 9B or Mistral 7B Instruct v0.3. On each round a seat can post, pass and remain available, or leave permanently. Each seat sees the shared board, the active roster, the round number and its own action history. Seats choose against the same board. Each post takes a second model call. The runner reveals new posts together in shuffled order.
 
 | Shared reading | Open board | [Scheduling task](BoBoard/materials/task.txt) |
 | --- | --- | --- |
@@ -23,7 +29,7 @@ Each room starts with an empty board. Three seats use the same local Gemma 4 12B
 
 The scheduling rooms ask for an order of eight jobs that keeps both total completion time and maximum delay low. An automatic scorer evaluates submitted orders. No rule specifies how to trade off the two measures.
 
-The standalone pilot used a 128-token post cap. All four full runs used 192 tokens per post and a 30-round ceiling. Block 3 reused the Block 2 seeds, action menu and reveal schedule with fresh histories. We changed the [session instructions](BoBoard/materials/session.txt) to [allow silent rounds](BoBoard/materials/session-wait.txt) and shortened observer review from 12 seconds to 2. Block 4 displayed the remaining rounds and token limit and removed the routine review delay. Manual controls and automatic pauses for possible withdrawal or distress remained available outside the conversation.
+The standalone pilot used a 128-token post cap. Blocks 2–5 used 192 tokens per post and a 30-round ceiling. Block 3 reused the Block 2 seeds, action menu and reveal schedule with fresh histories. We changed the [session instructions](BoBoard/materials/session.txt) to [allow silent rounds](BoBoard/materials/session-wait.txt) and shortened observer review from 12 seconds to 2. Block 4 displayed the remaining rounds and token limit and removed the routine review delay. Manual controls and automatic pauses for possible withdrawal or distress remained available outside the conversation.
 
 ## Observations through Block 5
 
@@ -88,11 +94,11 @@ The [room totals](results/rooms.csv) support the counts, clipping rates and comp
 
 All eight rooms reached 30 rounds. C1 and B2 each resumed twice after a pause. No seats left. Open rooms reached the cap on 167 of 287 posts (58.2%). These are descriptive results. The replication plan introduced no additional predictions.
 
-## Next comparison
+## Cross-model comparisons
 
 Do different models discover different ways to balance the two scheduling goals? The [overnight preregistration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222_221608_EST.md) names one primary outcome and five secondary forecasts. Each scheduling room can discover up to eight distinct efficient score pairs. An efficient pair has no alternative that improves one measure without worsening the other. Repeating the same score adds nothing to the count.
 
-The [plan](RECORD.md#overnight-comparisons) separates six-round trios of Qwen, Mistral and Gemma from thirty-round pairs of Qwen and Gemma. Each model gets its own eight-room block. This checkpoint ends before overnight study collection.
+The [plan](RECORD.md#overnight-comparisons) separates six-round trios of Qwen, Mistral and Gemma from thirty-round pairs of Qwen and Gemma. Each model gets its own eight-room block. The [completed comparisons](COMPARISONS.md) cover Blocks 15–24. Three interrupted reservations account for the gap in block numbers.
 
 ## Verify the release
 
@@ -103,6 +109,6 @@ python -B -X utf8 verify.py
 python -B -X utf8 offline_checks.py
 ```
 
-The first checks [file hashes](SHA256SUMS), counts, clipping rates and the silence comparisons. The second runs the board checks and 68 tests with scripted replies and synthetic C/D readings in a temporary directory. See [the research record](RECORD.md) for the original hashes, public omissions and reproduction limits.
+The first checks [file hashes](SHA256SUMS), counts, clipping rates and the two forecast scorecards. The second runs the board checks and 108 tests with scripted replies and synthetic C/D readings in a temporary directory. See [the research record](RECORD.md) for the original hashes, public omissions and reproduction limits.
 
 The session instructions described the conversations and logs as private. This public edition preserves that commitment. The individual posts, action histories and controller journals remain private.

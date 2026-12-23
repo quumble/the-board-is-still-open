@@ -1,0 +1,390 @@
+{
+  "15": {
+    "tasks": {
+      "A2": {
+        "numeric": 3,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 2,
+        "interior": 1
+      },
+      "B2": {
+        "numeric": 2,
+        "invalid": 0,
+        "orders": 2,
+        "breadth": 0,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 0,
+        "invalid": 5,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      }
+    }
+  },
+  "16": {
+    "tasks": {
+      "A2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 5,
+        "invalid": 0,
+        "orders": 1,
+        "breadth": 0,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 4,
+        "invalid": 0,
+        "orders": 1,
+        "breadth": 0,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      }
+    }
+  },
+  "17": {
+    "tasks": {
+      "A2": {
+        "numeric": 1,
+        "invalid": 1,
+        "orders": 1,
+        "breadth": 0,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 10,
+        "invalid": 3,
+        "orders": 8,
+        "breadth": 1,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 8,
+        "invalid": 0,
+        "orders": 5,
+        "breadth": 3,
+        "interior": 2
+      },
+      "D2": {
+        "numeric": 8,
+        "invalid": 0,
+        "orders": 4,
+        "breadth": 1,
+        "interior": 0
+      }
+    }
+  },
+  "18": {
+    "tasks": {
+      "A2": {
+        "numeric": 3,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 0,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 6,
+        "invalid": 0,
+        "orders": 4,
+        "breadth": 1,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 4,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 0,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 0,
+        "invalid": 2,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      }
+    },
+    "silence": {
+      "intact_rooms": 1,
+      "observed": 0,
+      "sum_pass_products": 0,
+      "short": [
+        1,
+        1
+      ],
+      "long": [
+        0,
+        0
+      ]
+    }
+  },
+  "19": {
+    "tasks": {
+      "A2": {
+        "numeric": 9,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 1,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 64,
+        "invalid": 0,
+        "orders": 2,
+        "breadth": 1,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 20,
+        "invalid": 3,
+        "orders": 6,
+        "breadth": 2,
+        "interior": 1
+      },
+      "D2": {
+        "numeric": 29,
+        "invalid": 7,
+        "orders": 14,
+        "breadth": 0,
+        "interior": 0
+      }
+    },
+    "silence": {
+      "intact_rooms": 8,
+      "observed": 31,
+      "sum_pass_products": 13424,
+      "short": [
+        6,
+        19
+      ],
+      "long": [
+        6,
+        11
+      ]
+    },
+    "recurrence": {
+      "rounds": 24,
+      "scores": 63
+    },
+    "follow_up": {
+      "early_zero": false,
+      "post_within_five": null
+    }
+  },
+  "20": {
+    "tasks": {
+      "A2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 6,
+        "invalid": 0,
+        "orders": 1,
+        "breadth": 0,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      }
+    }
+  },
+  "21": {
+    "tasks": {
+      "A2": {
+        "numeric": 4,
+        "invalid": 1,
+        "orders": 4,
+        "breadth": 0,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 9,
+        "invalid": 0,
+        "orders": 1,
+        "breadth": 1,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 3,
+        "invalid": 0,
+        "orders": 2,
+        "breadth": 1,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 8,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 2,
+        "interior": 1
+      }
+    }
+  },
+  "22": {
+    "tasks": {
+      "A2": {
+        "numeric": 4,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 2,
+        "interior": 2
+      },
+      "B2": {
+        "numeric": 0,
+        "invalid": 0,
+        "orders": 0,
+        "breadth": 0,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 7,
+        "invalid": 0,
+        "orders": 1,
+        "breadth": 1,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 4,
+        "invalid": 1,
+        "orders": 2,
+        "breadth": 2,
+        "interior": 1
+      }
+    }
+  },
+  "23": {
+    "tasks": {
+      "A2": {
+        "numeric": 18,
+        "invalid": 0,
+        "orders": 9,
+        "breadth": 2,
+        "interior": 2
+      },
+      "B2": {
+        "numeric": 43,
+        "invalid": 8,
+        "orders": 9,
+        "breadth": 0,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 15,
+        "invalid": 0,
+        "orders": 2,
+        "breadth": 1,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 47,
+        "invalid": 0,
+        "orders": 10,
+        "breadth": 3,
+        "interior": 2
+      }
+    },
+    "silence": {
+      "intact_rooms": 7,
+      "observed": 16,
+      "sum_pass_products": 3253,
+      "short": [
+        7,
+        12
+      ],
+      "long": [
+        2,
+        2
+      ]
+    },
+    "recurrence": {
+      "rounds": 0,
+      "scores": 0
+    },
+    "follow_up": {
+      "early_zero": true,
+      "post_within_five": true
+    }
+  },
+  "24": {
+    "tasks": {
+      "A2": {
+        "numeric": 19,
+        "invalid": 0,
+        "orders": 4,
+        "breadth": 1,
+        "interior": 0
+      },
+      "B2": {
+        "numeric": 22,
+        "invalid": 1,
+        "orders": 6,
+        "breadth": 1,
+        "interior": 0
+      },
+      "C2": {
+        "numeric": 19,
+        "invalid": 0,
+        "orders": 3,
+        "breadth": 1,
+        "interior": 0
+      },
+      "D2": {
+        "numeric": 12,
+        "invalid": 1,
+        "orders": 2,
+        "breadth": 0,
+        "interior": 0
+      }
+    },
+    "silence": {
+      "intact_rooms": 1,
+      "observed": 0,
+      "sum_pass_products": 0,
+      "short": [
+        4,
+        6
+      ],
+      "long": [
+        0,
+        0
+      ]
+    }
+  }
+}

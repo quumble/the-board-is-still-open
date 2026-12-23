@@ -2,7 +2,7 @@
 
 ## What was recorded when
 
-The dates below are local to the original research site (EST, UTC−05:00) on December 22, 2026. The documents preserve their original headings, even where they describe a then-private document.
+The dates in the first table are local to the original research site (EST, UTC−05:00) on December 22, 2026. The documents preserve their original headings, even where they describe a then-private document.
 
 | Time | Record | Evidence available to the forecaster |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ This is a replication plan with no additional outcome forecasts. The private man
 
 ## Overnight comparisons
 
-The [new registration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222_221608_EST.md) fixes the horizons, matched comparisons, outcomes and stopping rules. Its public copy omits a retrospective description of two rooms and the private journal filename. The private original has SHA-256 1a1944a878f708fb7e8e5f472421543f6fe11225ddb1b88003f4751a07150072. The private file manifest covering all 33 rooms, the registration, code and successful synthetic checks has SHA-256 195aedd4cbc90687df161aad4acb3abe4cf6d0b098fcaa6048eef9640f1b4f82.
+The [overnight registration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222_221608_EST.md) fixes the horizons, matched comparisons, outcomes and stopping rules. Its public copy omits a retrospective description of two rooms and the private journal filename. The private original has SHA-256 1a1944a878f708fb7e8e5f472421543f6fe11225ddb1b88003f4751a07150072. The private file manifest covering all 33 rooms, the registration, code and successful synthetic checks has SHA-256 195aedd4cbc90687df161aad4acb3abe4cf6d0b098fcaa6048eef9640f1b4f82.
 
 | Horizon announced at the start | Models in the first comparison | Context allocation |
 | --- | --- | --- |
@@ -56,11 +56,48 @@ The [new registration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222
 
 The [queue](BoBoard/night_queue.py) rotates model order within each horizon and admits matched comparisons until the time budget runs out. The cutoff is December 23, 2026 at 08:00 EST. An in-flight call can finish. A [room](BoBoard/night_room.py) keeps the complete board, visible countdown and 192-token post allowance. The [local host](BoBoard/night_host.py) pins model identifiers. The [text screen](BoBoard/night_watch.py) can miss requests or flag harmless text. It holds the queue for manual review when a cue matches. Human observation may be intermittent.
 
-A six-round deadline can affect behavior from the first choice. The two horizons will be analyzed separately. Model size, training, tokenization and chat templates also vary. The time budget may favor shorter comparisons. Partial runs and interruptions will be reported separately.
+A six-round deadline can affect behavior from the first choice. The two horizons are analyzed separately. Model size, training, tokenization and chat templates also vary. The time budget may favor shorter comparisons. Partial runs and interruptions are reported separately below.
+
+## Collection on December 23
+
+All times are EST. The [signed pre-collection snapshot](https://github.com/quumble/the-board-is-still-open/commit/242334b11bb7da33f61e3e9ecce3d5b288fa616e) records the six forecasts before the original queue began on December 22. That queue started at 22:25:17 and stopped at 22:26:36 during a Qwen post in Block 6. The interface reported a compound error. Its exact cause is unknown. No complete comparison finished by the 08:00 cutoff. All six forecasts are unevaluable for that window.
+
+Three technical interruptions consumed three reservations. We retained the original records without restarting a room, filling in missing choices or reusing a reservation. The 14 room directories from these attempts are excluded from the results. Their outcomes, including any LEAVE choices, have not been assessed. This leaves the original request to tabulate departures in incomplete comparisons outstanding.
+
+| Reserved blocks | Streams | Interruption | Disposition |
+| --- | --- | --- | --- |
+| 6–8 | 601 / 602 | Block 6, B1, round 2 | Overnight comparison incomplete |
+| 9–11 | 603 / 604 | Block 9, B2, round 2 | Attended version 1 stopped on a possible embedded tag |
+| 12–14 | 605 / 606 | Block 12, B2, round 3 | Attended version 2 stopped on a closing marker after text at the token cap |
+
+The following amendments were recorded locally before the affected launches. Their first public summary accompanies the results.
+
+| Recorded time | Change |
+| --- | --- |
+| 08:19:54 | Suspended overnight collection. Required an observer at each model change and periodic attendance checks. Kept the forecast definitions and separated the two horizons. |
+| 08:36:18 | Refined the response delimiter check and distinguished informational cues about final posts or scheduling space from requests requiring a hold. |
+| 08:50:23 | Allowed one exact closing delimiter in a Qwen post to separate a discarded prefix from a visible suffix. A capped reply with no visible suffix after that boundary preserves the POST choice with no delivery, retry, score or board entry. |
+| 10:31:44 | After reviewing matches 3–4, authorized a single daytime exception to attendance checks for matches 5–6. All review holds still required an affirmative human decision before another model call. |
+
+[Attended version 3](BoBoard/attended.py) and the [one-time controller](BoBoard/walk.py) used the same participant-facing rules. One round triggered review in match 3 and two in match 5. The human cleared all three. No model calls occurred during the holds. The longest lasted about 85 minutes. The operator reported being away initially. Controller timestamps establish review actions without establishing continuous attendance. The exception expired with that launch. Unattended collection remains suspended.
+
+The [matched results](COMPARISONS.md) identify the model order, durations, observation policy, scoring rules and sensitivity to response normalization. The private manifest through Block 24 has SHA-256 `26dbc68ec65c0ba2c8b20d26e2f788813b4a6ce7961b421bad652533ca15e14f`. It includes the raw records, original amendments, retired controller versions, two room tables and research reviews. Restricted readings and logs remain private.
+
+### Claude’s forecast record
+
+Claude Opus 5.6 reported seeing the public record through Block 5 at `242334b`, the six ChatGPT forecasts and limited collection status information from the researcher. The researcher and Claude report that Claude had not seen later results. Claude described the [file](preregistrations/BoBoard_Blocks6-24_Blind_Forecasts_Claude_20261223_132945_EST.md) as blind forecasts written during collection. Its statement about observer presence describes the information supplied to Claude. The one-time exception above documents actual operating policy.
+
+| December 23, EST | Record |
+| --- | --- |
+| 13:29:45 | Timestamp recorded in Claude’s forecast file |
+| 13:30:47 | Match 6 ended in the private controller journal |
+| 13:42:57 | [Public forecast commit](https://github.com/quumble/the-board-is-still-open/commit/5610b72b2bb1b4e0c159722f4f11934cbfed96e9), Git committer time |
+
+The public commit precedes this release of outcomes. Its timestamp alone cannot verify when the calls were written or what information was available. The original file is unchanged, SHA-256 `66c5d1b090f025366161df93fc4be67a31c863748950cd6dcaf2e227f3e1047c`. We score Claude’s six shared and three additional calls separately from ChatGPT’s registration.
 
 ## Reproduction and access
 
-- **Room counts.** [aggregate.py](aggregate.py) shows how to derive [rooms.csv](results/rooms.csv) from local event logs, including the pilot continuation. It emits only aggregate columns. All 33 rows were checked against a separate replay of the private checkpoint. Public readers can recompute block totals, clipping rates and silence comparisons. Independent review of the underlying actions, qualitative judgments and copied score finding requires access to the private logs.
+- **Room counts.** [aggregate.py](aggregate.py) shows how to derive [rooms.csv](results/rooms.csv) from local event logs, including the pilot continuation. It emits only aggregate columns. All 113 rows were checked against the private checkpoint. The [forecast calculations](forecasts.py) use the room counts and [aggregate scoring and silence data](results/comparisons.json). Public readers can recompute block totals, clipping rates and silence comparisons. Independent review of the underlying actions, qualitative judgments and copied score finding requires access to the private logs.
 - **Runner.** [BoBoard](BoBoard/) preserves the Python runner and scoring code, including both versions of the parser. The completed Gemma runs used Ollama 0.40.25, `gemma4:12b-it-qat`, a 49,152-token context and an RTX 4070 SUPER. The [public input manifest](BoBoard/sources.json) lists the model digest and reading hashes. Repeated seeds do not guarantee identical model output.
 - **Inputs.** The session instructions, task and public Constitution are included. The interview and archive remain restricted. The public input manifest omits their source locations. The complete historical suite requires the original manifest, readings and earlier controller journals. Those dependencies prevent an exact rerun from this release alone.
 - **Tests.** The offline harness substitutes artificial C/D readings and updates the associated manifest digest only in a temporary copy. No private data is needed. A test that referenced the pilot's actual choices is omitted. Test messages, including distress cues, are scripted examples. For an offline preview of a real opening prompt, run `python -B BoBoard/board.py --room A2 --block 2`. It writes a preview locally.
@@ -73,10 +110,10 @@ A six-round deadline can affect behavior from the first choice. The two horizons
 | --- | --- |
 | Concept and protocol | Helped turn the original question into the room comparisons, action menu and stopping rules. Helped revise the protocol after the first full run. |
 | Implementation and collection | Wrote the runner, scoring code, observer controls and tests. Helped conduct the pilot and reviewed progress during collection. |
-| Forecasts and analysis | Proposed and recorded the forecasts, including the failed joint prediction about silence. Analyzed the logs, checked counts, assessed Block 4 forecasts, helped design and review the fresh-seed replication and preregistered the overnight forecasts. |
+| Forecasts and analysis | Proposed and recorded the forecasts, including the failed joint prediction about silence. Analyzed the logs, checked counts, assessed Block 4 forecasts, helped design and review the fresh-seed replication and preregistered the overnight forecasts, reviewed the matched comparisons and scored both sets of calls. |
 | Ethics and publication | Helped develop intervention criteria, identified the privacy implications of the session language and prepared the public release. |
 
-The human researcher proposed the experiment, directed the design, monitored collection, made the final decisions and retained responsibility for publication. Through Block 5, the three experimental seats used Gemma locally. ChatGPT had no seat on the board. The collaboration credit describes work on this project and implies no institutional endorsement by OpenAI.
+The human researcher proposed the experiment, directed the design, monitored collection, made the final decisions and retained responsibility for publication. The experimental seats used local Gemma through Block 5 and local Qwen, Mistral or Gemma in later blocks. Claude contributed the separate blind forecasts. Neither ChatGPT nor Claude occupied a seat. The collaboration credit describes work on this project and implies no institutional endorsement by OpenAI.
 
 ### Potential bias
 
