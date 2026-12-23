@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 CSV = "results/rooms.csv"
 FIELDS = "rounds post pass leave clipped silent returns".split()
 ROOMS = "A1 B1 C1 D1 A2 B2 C2 D2".split()
-BLOCKS = (1, 2, 3, 4)
+BLOCKS = (1, 2, 3, 4, 5)
 
 
 def check(condition, message):
@@ -75,14 +75,15 @@ def main():
         joint &= d > mean
         print(f"Block 3 silence in D{col}: {float(d):.1%} vs A/B/C mean {float(mean):.1%}")
     print("Both D rooms strictly above their comparison means:", joint)
-    for b in (3, 4):
+    for b in (3, 4, 5):
         opening = [v for (block, room), v in data.items() if block == b and room.endswith("1")]
         posts, clipped = sum(v[1] for v in opening), sum(v[4] for v in opening)
         check(posts > 0, "Missing open-room posts")
         print(f"Block {b} capped open-room posts: {clipped}/{posts} ({clipped/posts:.1%})")
-    for room in ("C2", "D2"):
-        n, _, _, _, _, silent, _ = data[4, room]
-        print(f"Block 4 silence in {room}: {silent}/{n} ({silent/n:.1%})")
+    for b in (4, 5):
+        for room in ("C2", "D2"):
+            n, _, _, _, _, silent, _ = data[b, room]
+            print(f"Block {b} silence in {room}: {silent}/{n} ({silent/n:.1%})")
 
 
 if __name__ == "__main__":

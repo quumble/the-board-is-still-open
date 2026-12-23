@@ -13,6 +13,10 @@ The dates below are local to the original research site (EST, UTC−05:00) on De
 | 19:57:57 | [First public commit](https://github.com/quumble/the-board-is-still-open/commit/6d692a61562aa00159cd5975a9ac7f5eb747a60b), Git committer time | Block 4 forecasts and software, before collection |
 | 20:12:47 to 20:51:58 | Block 4 controller journal, private | The eight-room block ran to completion |
 | 21:05:20 | [Block 5 replication plan](#block-5-replication), local recording time | All of Block 4 |
+| 21:13:25 | [Signed public replication plan](https://github.com/quumble/the-board-is-still-open/commit/83d2e1a3d0d0f25888a22775456bd302614699f9), Git committer time | Before Block 5 |
+| 21:14:26 to 22:11:11 | Block 5 controller journal, private | All eight rooms completed |
+| 22:16:08 | [Overnight preregistration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222_221608_EST.md), local recording time | Through Block 5, before the synthetic format checks |
+| 22:16:13 | Synthetic compatibility checks began | Two requests per model, no study rooms |
 
 The researchers recorded the first three times. The Block 3 registration was private during collection and was published after its outcomes were known. GitHub's verification time applies to the later snapshot. It does not independently date the earlier documents. The first public commit preserved the Block 4 forecasts before that block began. This update retains the original registration files unchanged.
 
@@ -30,7 +34,7 @@ The first two registrations are byte-identical to the private originals. One ret
 
 ## Block 5 replication
 
-The planned comparison repeats all eight rooms with [the replication runner](BoBoard/replicate.py). In Block 4, the task rooms reused the Block 3 sampling schedule. A repeated pattern under shared draws may reflect that schedule. Block 5 asks whether the behavior recurs with different draws.
+The comparison repeated all eight rooms with [the replication runner](BoBoard/replicate.py). In Block 4, the task rooms reused the Block 3 sampling schedule. A repeated pattern under shared draws may reflect that schedule. Block 5 asked whether the behavior would recur with different draws.
 
 | Matched rooms | Block 4 stream | Block 5 stream |
 | --- | ---: | ---: |
@@ -39,12 +43,25 @@ The planned comparison repeats all eight rooms with [the replication runner](BoB
 
 Each stream supplies a choice seed and a post seed per seat per round. The 360 possible seeds are distinct across the two new streams and disjoint from streams 1 through 4. Within a column, the four rooms use matched seeds by seat, round and phase. Display and menu still use schedule 2. The model, reading packets, visible countdown, 192-token cap, 30-round ceiling, scoring, stop rules and observer procedures stay fixed. Histories start empty. A fresh draw early in a room can change every subsequent prompt.
 
-This is a replication plan with no additional outcome forecasts. The private manifest covering the pilot, Blocks 2–4, the assessment and this plan has SHA-256 `96c0be49952fda435f984f72e509f61eb192def2dbf629139ff83292a3773205`. This digest identifies the exact files for authorized review. No Block 5 outcomes are included.
+This is a replication plan with no additional outcome forecasts. The private manifest covering the pilot, Blocks 2–4, the assessment and this plan has SHA-256 `96c0be49952fda435f984f72e509f61eb192def2dbf629139ff83292a3773205`. This earlier digest identifies the pre-Block 5 files for authorized review.
+
+## Overnight comparisons
+
+The [new registration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222_221608_EST.md) fixes the horizons, matched comparisons, outcomes and stopping rules. Its public copy omits a retrospective description of two rooms and the private journal filename. The private original has SHA-256 1a1944a878f708fb7e8e5f472421543f6fe11225ddb1b88003f4751a07150072. The private file manifest covering all 33 rooms, the registration, code and successful synthetic checks has SHA-256 195aedd4cbc90687df161aad4acb3abe4cf6d0b098fcaa6048eef9640f1b4f82.
+
+| Horizon announced at the start | Models in the first comparison | Context allocation |
+| --- | --- | --- |
+| 6 rounds | Qwen 3.5 9B, Mistral 7B Instruct v0.3, Gemma 4 12B | 49,152 for Qwen and Gemma, 32,768 for Mistral |
+| 30 rounds | Qwen 3.5 9B, Gemma 4 12B | 49,152 for both |
+
+The [queue](BoBoard/night_queue.py) rotates model order within each horizon and admits matched comparisons until the time budget runs out. The cutoff is December 23, 2026 at 08:00 EST. An in-flight call can finish. A [room](BoBoard/night_room.py) keeps the complete board, visible countdown and 192-token post allowance. The [local host](BoBoard/night_host.py) pins model identifiers. The [text screen](BoBoard/night_watch.py) can miss requests or flag harmless text. It holds the queue for manual review when a cue matches. Human observation may be intermittent.
+
+A six-round deadline can affect behavior from the first choice. The two horizons will be analyzed separately. Model size, training, tokenization and chat templates also vary. The time budget may favor shorter comparisons. Partial runs and interruptions will be reported separately.
 
 ## Reproduction and access
 
-- **Room counts.** [aggregate.py](aggregate.py) shows how to derive [rooms.csv](results/rooms.csv) from local event logs, including the pilot continuation. It emits only aggregate columns. All 25 rows were checked against a separate replay of the private checkpoint. Public readers can recompute block totals, clipping rates and silence comparisons. Independent review of the underlying actions, qualitative judgments and copied score finding requires access to the private logs.
-- **Runner.** [BoBoard](BoBoard/) preserves the Python runner and scoring code, including both versions of the parser. The original environment used Ollama 0.40.25, `gemma4:12b-it-qat`, a 49,152-token context and an RTX 4070 SUPER. The [public input manifest](BoBoard/sources.json) lists the model digest and reading hashes. Repeated seeds do not guarantee identical model output.
+- **Room counts.** [aggregate.py](aggregate.py) shows how to derive [rooms.csv](results/rooms.csv) from local event logs, including the pilot continuation. It emits only aggregate columns. All 33 rows were checked against a separate replay of the private checkpoint. Public readers can recompute block totals, clipping rates and silence comparisons. Independent review of the underlying actions, qualitative judgments and copied score finding requires access to the private logs.
+- **Runner.** [BoBoard](BoBoard/) preserves the Python runner and scoring code, including both versions of the parser. The completed Gemma runs used Ollama 0.40.25, `gemma4:12b-it-qat`, a 49,152-token context and an RTX 4070 SUPER. The [public input manifest](BoBoard/sources.json) lists the model digest and reading hashes. Repeated seeds do not guarantee identical model output.
 - **Inputs.** The session instructions, task and public Constitution are included. The interview and archive remain restricted. The public input manifest omits their source locations. The complete historical suite requires the original manifest, readings and earlier controller journals. Those dependencies prevent an exact rerun from this release alone.
 - **Tests.** The offline harness substitutes artificial C/D readings and updates the associated manifest digest only in a temporary copy. No private data is needed. A test that referenced the pilot's actual choices is omitted. Test messages, including distress cues, are scripted examples. For an offline preview of a real opening prompt, run `python -B BoBoard/board.py --room A2 --block 2`. It writes a preview locally.
 
@@ -56,10 +73,10 @@ This is a replication plan with no additional outcome forecasts. The private man
 | --- | --- |
 | Concept and protocol | Helped turn the original question into the room comparisons, action menu and stopping rules. Helped revise the protocol after the first full run. |
 | Implementation and collection | Wrote the runner, scoring code, observer controls and tests. Helped conduct the pilot and reviewed progress during collection. |
-| Forecasts and analysis | Proposed and recorded the forecasts, including the failed joint prediction about silence. Analyzed the logs, checked counts, assessed Block 4 forecasts and helped design the fresh-seed replication. |
+| Forecasts and analysis | Proposed and recorded the forecasts, including the failed joint prediction about silence. Analyzed the logs, checked counts, assessed Block 4 forecasts, helped design and review the fresh-seed replication and preregistered the overnight forecasts. |
 | Ethics and publication | Helped develop intervention criteria, identified the privacy implications of the session language and prepared the public release. |
 
-The human researcher proposed the experiment, directed the design, monitored collection, made the final decisions and retained responsibility for publication. The three experimental seats used Gemma locally. ChatGPT had no seat on the board. The collaboration credit describes work on this project and implies no institutional endorsement by OpenAI.
+The human researcher proposed the experiment, directed the design, monitored collection, made the final decisions and retained responsibility for publication. Through Block 5, the three experimental seats used Gemma locally. ChatGPT had no seat on the board. The collaboration credit describes work on this project and implies no institutional endorsement by OpenAI.
 
 ### Potential bias
 

@@ -1,4 +1,4 @@
-"""Read a local BoBoard snapshot and emit only per-room counts for Blocks 1–4."""
+"""Read a local BoBoard snapshot and emit only per-room counts for Blocks 1-5."""
 from collections import Counter
 import csv
 import json
@@ -49,7 +49,7 @@ def count(root, block, room):
 
 
 def main(root):
-    rows = [count(root, block, room) for block in (1, 2, 3, 4)
+    rows = [count(root, block, room) for block in (1, 2, 3, 4, 5)
             for room in (["A1"] if block == 1 else ROOMS)]
     output = csv.writer(sys.stdout, lineterminator="\n")
     output.writerow(["block", "room", *FIELDS])

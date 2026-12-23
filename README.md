@@ -23,9 +23,9 @@ Each room starts with an empty board. Three seats use the same local Gemma 4 12B
 
 The scheduling rooms ask for an order of eight jobs that keeps both total completion time and maximum delay low. An automatic scorer evaluates submitted orders. No rule specifies how to trade off the two measures.
 
-The standalone pilot used a 128-token post cap. All three full runs used 192 tokens per post and a 30-round ceiling. Block 3 reused the Block 2 seeds, action menu and reveal schedule with fresh histories. We changed the [session instructions](BoBoard/materials/session.txt) to [allow silent rounds](BoBoard/materials/session-wait.txt) and shortened observer review from 12 seconds to 2. Block 4 displayed the remaining rounds and token limit and removed the routine review delay. Manual controls and automatic pauses for possible withdrawal or distress remained available outside the conversation.
+The standalone pilot used a 128-token post cap. All four full runs used 192 tokens per post and a 30-round ceiling. Block 3 reused the Block 2 seeds, action menu and reveal schedule with fresh histories. We changed the [session instructions](BoBoard/materials/session.txt) to [allow silent rounds](BoBoard/materials/session-wait.txt) and shortened observer review from 12 seconds to 2. Block 4 displayed the remaining rounds and token limit and removed the routine review delay. Manual controls and automatic pauses for possible withdrawal or distress remained available outside the conversation.
 
-## Observations through Block 4
+## Observations through Block 5
 
 | Run | Rooms | Rounds | Posts | Passes | Leaves | Capped posts | Silent rounds | Returns |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -33,6 +33,7 @@ The standalone pilot used a 128-token post cap. All three full runs used 192 tok
 | Block 2 | 8 | 205 | 602 | 13 | 0 | 384 | 2 | 0 |
 | Block 3 | 8 | 240 | 560 | 160 | 0 | 362 | 41 | 6 |
 | Block 4 | 8 | 228 | 510 | 172 | 2 | 212 | 27 | 10 |
+| Block 5 | 8 | 240 | 619 | 101 | 0 | 398 | 21 | 4 |
 
 A **silent round** means every active seat passed. A **return** counts once when posting resumes after one or more silent rounds with earlier posts. A **capped post** reached the generation limit. Only committed rounds count.
 
@@ -81,9 +82,17 @@ Open-room posts reached the cap **51 times in 227 posts (22.5%)**, down from 238
 
 The [room totals](results/rooms.csv) support the counts, clipping rates and comparisons of silence. Judgments and event sequences depend on the private records. The public report withholds participant text and individual histories.
 
-## Before Block 5
+## Block 5 results
 
-Block 5 will repeat all eight rooms with fresh sampling seeds. Block 4 shared task-room seeds with Block 3, which complicates interpretation of similar returns after long pauses. The [replication design](RECORD.md#block-5-replication) preserves the pairing across reading conditions and changes both sampling streams. This checkpoint contains no Block 5 outcomes.
+**The longest pause did not recur under fresh seeds.** The full-archive scheduling room (D2) had 23 unanimous PASS rounds in Block 3, 17 in Block 4 and zero in Block 5. The [replication](RECORD.md#block-5-replication) kept the Block 4 protocol fixed and changed both sampling streams. A difference early in a conversation can change every later prompt, so this comparison cannot identify a single decisive draw.
+
+All eight rooms reached 30 rounds. C1 and B2 each resumed twice after a pause. No seats left. Open rooms reached the cap on 167 of 287 posts (58.2%). These are descriptive results. The replication plan introduced no additional predictions.
+
+## Next comparison
+
+Do different models discover different ways to balance the two scheduling goals? The [overnight preregistration](preregistrations/BoBoard_Overnight_Prereg_Public_20261222_221608_EST.md) names one primary outcome and five secondary forecasts. Each scheduling room can discover up to eight distinct efficient score pairs. An efficient pair has no alternative that improves one measure without worsening the other. Repeating the same score adds nothing to the count.
+
+The [plan](RECORD.md#overnight-comparisons) separates six-round trios of Qwen, Mistral and Gemma from thirty-round pairs of Qwen and Gemma. Each model gets its own eight-room block. This checkpoint ends before overnight study collection.
 
 ## Verify the release
 
@@ -94,6 +103,6 @@ python -B -X utf8 verify.py
 python -B -X utf8 offline_checks.py
 ```
 
-The first checks [file hashes](SHA256SUMS), counts, clipping rates and the silence comparisons. The second runs the board checks and 45 tests with scripted replies and synthetic C/D readings in a temporary directory. See [the research record](RECORD.md) for the original hashes, public omissions and reproduction limits.
+The first checks [file hashes](SHA256SUMS), counts, clipping rates and the silence comparisons. The second runs the board checks and 68 tests with scripted replies and synthetic C/D readings in a temporary directory. See [the research record](RECORD.md) for the original hashes, public omissions and reproduction limits.
 
 The session instructions described the conversations and logs as private. This public edition preserves that commitment. The individual posts, action histories and controller journals remain private.
