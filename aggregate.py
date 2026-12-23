@@ -1,4 +1,4 @@
-"""Read a local BoBoard snapshot and emit only per-room counts for Blocks 1–3."""
+"""Read a local BoBoard snapshot and emit only per-room counts for Blocks 1–4."""
 from collections import Counter
 import csv
 import json
@@ -28,16 +28,20 @@ def count(root, block, room):
                     continue
                 actions = list(last["choices"].values())
                 posts = last["posts"]
+                # All departures in this release occur in a room's final round.
+                if stats["leave"] or len(actions) != 3 or set(actions) - {"POST", "PASS", "LEAVE"}:
+                    raise ValueError("Unexpected roster or action")
                 if last["round"] != stats["rounds"] + 1 or len(posts) != actions.count("POST"):
                     raise ValueError("Discontinuous round or inconsistent post count")
                 stats["rounds"] += 1
                 stats.update(a.lower() for a in actions)
                 stats["clipped"] += sum(bool(p["clipped"]) for p in posts)
-                if actions and all(a == "PASS" for a in actions):
+                if all(a == "PASS" for a in actions):
                     stats["silent"] += 1
                     quiet_after_post = stats["post"] > 0
-                elif posts:
-                    stats["returns"] += int(quiet_after_post)
+                else:
+                    # A postless exit is neither a unanimous pass nor a return.
+                    stats["returns"] += int(quiet_after_post and bool(posts))
                     quiet_after_post = False
     if last["event"] != "stop" or last["last_commit"] != stats["rounds"]:
         raise ValueError("Incomplete room")
@@ -45,7 +49,7 @@ def count(root, block, room):
 
 
 def main(root):
-    rows = [count(root, block, room) for block in (1, 2, 3)
+    rows = [count(root, block, room) for block in (1, 2, 3, 4)
             for room in (["A1"] if block == 1 else ROOMS)]
     output = csv.writer(sys.stdout, lineterminator="\n")
     output.writerow(["block", "room", *FIELDS])

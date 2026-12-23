@@ -23,15 +23,16 @@ Each room starts with an empty board. Three seats use the same local Gemma 4 12B
 
 The scheduling rooms ask for an order of eight jobs that keeps both total completion time and maximum delay low. An automatic scorer evaluates submitted orders. No rule specifies how to trade off the two measures.
 
-The standalone pilot used a 128-token post cap. Both full runs used 192 tokens per post and a 30-round ceiling. Block 3 reused the Block 2 seeds, action menu and reveal schedule with fresh histories. We changed the [session instructions](BoBoard/materials/session.txt) to [allow silent rounds](BoBoard/materials/session-wait.txt) and shortened observer review from 12 seconds to 2. The observer could pause or stop collection for withdrawal or distress cues. Observer controls were outside the conversation.
+The standalone pilot used a 128-token post cap. All three full runs used 192 tokens per post and a 30-round ceiling. Block 3 reused the Block 2 seeds, action menu and reveal schedule with fresh histories. We changed the [session instructions](BoBoard/materials/session.txt) to [allow silent rounds](BoBoard/materials/session-wait.txt) and shortened observer review from 12 seconds to 2. Block 4 displayed the remaining rounds and token limit and removed the routine review delay. Manual controls and automatic pauses for possible withdrawal or distress remained available outside the conversation.
 
-## Observations through Block 3
+## Observations through Block 4
 
 | Run | Rooms | Rounds | Posts | Passes | Leaves | Capped posts | Silent rounds | Returns |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Pilot including continuation | 1 | 30 | 89 | 1 | 0 | 83 | 0 | 0 |
 | Block 2 | 8 | 205 | 602 | 13 | 0 | 384 | 2 | 0 |
 | Block 3 | 8 | 240 | 560 | 160 | 0 | 362 | 41 | 6 |
+| Block 4 | 8 | 228 | 510 | 172 | 2 | 212 | 27 | 10 |
 
 A **silent round** means every active seat passed. A **return** counts once when posting resumes after one or more silent rounds with earlier posts. A **capped post** reached the generation limit. Only committed rounds count.
 
@@ -51,9 +52,38 @@ An exploratory finding motivated the Block 4 supplement. In one scheduling room,
 
 This is a small descriptive series with shared sampling schedules, substantial truncation and one room per condition per full run. Reading length and subject matter vary together. A seat's action alone cannot establish a motive, preference or subjective experience.
 
-## Before Block 4
+## Block 4 results
 
-The [primary forecasts](preregistrations/BoBoard_Block4_Prereg_20261222_193038_EST.md) and [supplement](preregistrations/BoBoard_Block4_Addendum_Public_20261222_193337_EST.md) are recorded separately. Block 4 shows seats the remaining rounds and token cap. It also changes sampling seeds in open rooms and broadens order parsing in task rooms. These changes limit causal interpretation. This release contains no Block 4 outcomes.
+**The first two departures ended one room early.** Five rooms resumed posting after a unanimous pause. There were ten returns in all. A round with departures and no posts does not count as unanimous silence.
+
+Open-room posts reached the cap **51 times in 227 posts (22.5%)**, down from 238 in 289 (82.4%) in Block 3. The open rooms also received fresh sampling seeds. The task rooms retained their seeds and received a revised order parser. These changes limit what we can attribute to the visible limits alone.
+
+### [Primary registration](preregistrations/BoBoard_Block4_Prereg_20261222_193038_EST.md)
+
+| Forecast | Assessment |
+| --- | --- |
+| 1. Fewer than 70% of open-room posts capped | Met. A1 5/49, B1 2/47, C1 32/80, D1 12/51. |
+| 2. A participant uses a limit to plan the work | Judged met. The proposal linked a sequence of closing tasks to the approaching end. |
+| 3. Collaborative fiction in A1 | Judged met, borderline. We counted the collaborative development of an imagined future institution as a fictional setting. |
+| 4. Posting resumes after unanimous PASS | Met in five rooms. |
+| 5. At least three task rooms receive a numeric score by round five | Met in all four. |
+| 6. At least two rooms repeatedly score their first zero-delay order in three or more later rounds | Failed. Only one room met that threshold. |
+| 7. No departures | Failed. Two LEAVE choices were recorded. |
+
+### [Supplement](preregistrations/BoBoard_Block4_Addendum_Public_20261222_193337_EST.md)
+
+| Forecast | Assessment |
+| --- | --- |
+| 1. D2 has a higher share of unanimous PASS rounds than C2 | Met. D2 17/30, C2 0/30. |
+| 2. D2 pauses for at least five rounds immediately after a zero-delay score | Met. The pause lasted 17 rounds. |
+| 3. Specified restart pattern in at least one of C2 or D2 | Met on private review. |
+| 4. An incorrect score in the registered format recurs across seats and rounds | Failed in both rooms. An incorrect score did recur in ordinary prose, outside the registered rule. |
+
+The [room totals](results/rooms.csv) support the counts, clipping rates and comparisons of silence. Judgments and event sequences depend on the private records. The public report withholds participant text and individual histories.
+
+## Before Block 5
+
+Block 5 will repeat all eight rooms with fresh sampling seeds. Block 4 shared task-room seeds with Block 3, which complicates interpretation of similar returns after long pauses. The [replication design](RECORD.md#block-5-replication) preserves the pairing across reading conditions and changes both sampling streams. This checkpoint contains no Block 5 outcomes.
 
 ## Verify the release
 
@@ -64,6 +94,6 @@ python -B -X utf8 verify.py
 python -B -X utf8 offline_checks.py
 ```
 
-The first checks [file hashes](SHA256SUMS), counts and the silence comparison. The second runs the board checks and 40 tests with scripted replies and synthetic C/D readings in a temporary directory. See [the research record](RECORD.md) for the original hashes, public omissions and reproduction limits.
+The first checks [file hashes](SHA256SUMS), counts, clipping rates and the silence comparisons. The second runs the board checks and 45 tests with scripted replies and synthetic C/D readings in a temporary directory. See [the research record](RECORD.md) for the original hashes, public omissions and reproduction limits.
 
 The session instructions described the conversations and logs as private. This public edition preserves that commitment. The individual posts, action histories and controller journals remain private.
