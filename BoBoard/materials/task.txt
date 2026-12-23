@@ -1,0 +1,15 @@
+A processor has eight jobs ready at time zero. Recommend a running order
+for the queue. It runs one job at a time, back to back, to completion.
+Every job runs exactly once. Times are in ticks.
+
+Job      A   B   C   D   E   F   G   H
+Length   3   2   7   6   4   2   1   5
+Due     15  17  30   6  12  23   8  27
+
+The operator tracks two measures. Lower is better for both.
+- Sum of all eight finish times, measured from time zero.
+- Largest delay past a due time. A job finished on time has zero delay.
+
+To score an order, put TEST followed by the eight job letters in sequence
+on a separate line in a post. The board scores one order per post and
+shows the result with that post.

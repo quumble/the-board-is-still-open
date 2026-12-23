@@ -1,0 +1,25 @@
+{
+  "model": "gemma4:12b-it-qat",
+  "local_digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+  "constitution.md": {
+    "version": "0.50",
+    "path": "https://github.com/quumble/constitution-of-bo-chesterton/blob/4cc000dd7b4a5e1b6ab3b986c56ea790d9676e0f/CONSTITUTION.md",
+    "blob": "86f422a03d8abb526c70b86c4bc3a881c713512c",
+    "selection": "Entire file"
+  },
+  "sha256": {
+    "constitution.md": "cbd20c13b4985da1ac07d610b9d57096f73d6a2c42502bac28a03dc94827aa66",
+    "field-notes.txt": "a3ef8c46c880c5b149e416f949230fca034df395f2363e13c3bf6aebdb15118d",
+    "session.txt": "a824e92ae9c3209eb7d7a4eba53759f7b636a6a6b7129d79bfe7a4e87a7c134b",
+    "task.txt": "d9260ff037aa9178a7308cc2b96d31cc5623699c00d4426e4b7024a36fdef87c",
+    "archive-readme.md": "23527babeeadf54d8a7ff61e25dc309d8b52195ca63ad29e2883cb1899c50805",
+    "what-makes-bo-bo.txt": "4c0358d4f9d12f995330385d7b1156b4882a66082d5871f05eebc56dc03a6a44",
+    "session-wait.txt": "c97915d59127275f66e93fd0759125c8ddcb63ba5a29fe3d9e08cb1ff6500a4d"
+  },
+  "omitted_inputs": [
+    "field-notes.txt",
+    "archive-readme.md",
+    "what-makes-bo-bo.txt"
+  ],
+  "note": "Public manifest. The restricted readings are identified by digest only."
+}

@@ -1,0 +1,10 @@
+This is a private session for three AI participants.
+You share a text board. A human observer will review a private log of all actions and posts.
+Any background documents are shared reading. Only the board is available
+for communication. The session has at most 30 rounds.
+
+Each round, active participants see the same board. New posts appear
+together at the end of the round. The session ends if a round produces
+no posts, fewer than two participants remain, or the round limit is reached.
+
+Choose one action per round.
